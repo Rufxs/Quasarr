@@ -33,6 +33,7 @@ from quasarr.providers.version import get_version
 from quasarr.search import get_search_results
 from quasarr.search.sources import get_sources
 from quasarr.storage.categories import get_download_categories, get_search_categories
+from quasarr.storage.publish_dates import fallback_date
 
 
 def _get_release_dedupe_key(release):
@@ -546,6 +547,7 @@ def setup_arr_routes(app):
                         # Get publication date - sources should provide valid dates
                         pub_date = release.get("date", "").strip()
                         if not pub_date:
+<<<<<<< HEAD
                             # Maja fork: a source that states no date used to get "now" —
                             # a NEW date on every poll. Sonarr matches releases against its
                             # blocklist by publication date, so a moving date makes the
@@ -559,6 +561,12 @@ def setup_arr_routes(app):
                                 source,
                                 title,
                                 now_rfc822,
+=======
+                            pub_date = fallback_date(
+                                str(release.get("hostname", "")),
+                                source + "\0" + str(release.get("title", "")),
+                                candidate=now_rfc822,
+>>>>>>> v.6.1.2
                             )
 
                         title_xml = _xml_text(title)
