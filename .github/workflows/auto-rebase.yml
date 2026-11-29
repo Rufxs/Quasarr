@@ -6,7 +6,7 @@
 # Täglich (06:00 UTC): neuestes rix1337/Quasarr-Release-Tag vs. __version__ auf
 # maja/main. Ist Upstream neuer: Merge + MAJA_PATCH_LEVEL-Bump + volle Testsuite.
 #   * Merge sauber + Tests grün  -> direkter Push auf maja/main (Release-Fork-CI
-#     baut das Image ghcr.io/x13ijuu/quasarr:<ver>-maja.<n>); den RepoInfra-Bump
+#     baut das Image ghcr.io/rufxs/quasarr:<ver>-maja.<n>); den RepoInfra-Bump
 #     übernimmt Renovate (custom versioning), Deploy der media-stack ist dort
 #     path-gefiltert automatisiert.
 #   * Konflikt ODER Tests rot    -> Branch + PR (Mensch entscheidet), kein Push.
@@ -212,7 +212,7 @@ jobs:
           set +e
           out="$(gh pr create --base maja/main --head "$b" \
             --title "auto-rebase: upstream ${{ steps.up.outputs.latest }} braucht Hand" \
-            --body "Automatischer Rebase gescheitert: ${{ steps.merge.outputs.state == 'conflict' && 'Merge-Konflikt' || 'Tests rot' }}. Bitte manuell lösen — Muster: x13ijuu/Quasarr#1/#2." 2>&1)"
+            --body "Automatischer Rebase gescheitert: ${{ steps.merge.outputs.state == 'conflict' && 'Merge-Konflikt' || 'Tests rot' }}. Bitte manuell lösen — Muster: Rufxs/Quasarr#1/#2." 2>&1)"
           rc=$?
           set -e
           printf '%s\n' "$out"

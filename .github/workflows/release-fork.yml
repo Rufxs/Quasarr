@@ -1,6 +1,6 @@
 name: Release Fork
 
-# Fork x13ijuu/Quasarr: builds ghcr.io/x13ijuu/quasarr:<version>-maja.<patch>
+# Fork Rufxs/Quasarr: builds ghcr.io/rufxs/quasarr:<version>-maja.<patch>
 # for the RufuSrv media-stack. No PyPI, no Docker Hub, no Windows exe,
 # amd64 only (single-host deployment). Upstream workflows are removed on
 # this branch; see .github/workflows/Release.yml on upstream for the original.
@@ -16,13 +16,13 @@ on:
       - '**/*.md'
 
 env:
-  GHCR_ENDPOINT: "ghcr.io/x13ijuu/quasarr"
+  GHCR_ENDPOINT: "ghcr.io/rufxs/quasarr"
 
 jobs:
   version:
     name: Get Fork Version
     # Guard: never run on upstream or other forks (e.g. after botched rebases)
-    if: github.repository == 'x13ijuu/Quasarr'
+    if: github.repository == 'Rufxs/Quasarr'
     runs-on: ubuntu-latest
     timeout-minutes: 1
     outputs:
@@ -41,7 +41,7 @@ jobs:
 
   test:
     name: Run Tests
-    if: github.repository == 'x13ijuu/Quasarr'
+    if: github.repository == 'Rufxs/Quasarr'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -60,7 +60,7 @@ jobs:
 
   build-wheel:
     name: Build Wheel
-    if: github.repository == 'x13ijuu/Quasarr'
+    if: github.repository == 'Rufxs/Quasarr'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -81,7 +81,7 @@ jobs:
 
   build-docker:
     name: Build Docker (AMD64)
-    if: github.repository == 'x13ijuu/Quasarr'
+    if: github.repository == 'Rufxs/Quasarr'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs: [ version, test, build-wheel ]
