@@ -19,7 +19,7 @@ jobs:
   tests:
     name: Test suite
     # Guard: nur im eigenen Fork (upstream hat eigene Workflows)
-    if: github.repository == 'x13ijuu/Quasarr'
+    if: github.repository == 'Rufxs/Quasarr'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
